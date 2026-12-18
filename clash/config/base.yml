@@ -582,6 +582,10 @@ rule-providers:
     <<: *x-rp-text
     behavior: domain
     url: https://testingcf.jsdelivr.net/gh/jimlee2048/config-atc@main/clash/rules/CryptoExtra.list
+  CryptoExtraIP:
+    <<: *x-rp-text
+    behavior: ipcidr
+    url: https://testingcf.jsdelivr.net/gh/jimlee2048/config-atc@main/clash/rules/CryptoExtraIP.list
   PolymarketExtra:
     <<: *x-rp-text
     behavior: domain
@@ -676,6 +680,8 @@ sub-rules:
     # https://www.reddit.com/r/techsupport/comments/1tmrpmc/comment/onsgge2/
     - IP-CIDR,194.221.250.50/32,REJECT
     # ip: service
+    - RULE-SET,CryptoExtraIP,💰 Crypto,no-resolve
+    - AND,((NETWORK,udp),(IP-ASN,132203,no-resolve),(OR,((DST-PORT,51051),(DST-PORT,51052)))),💰 Crypto
     - GEOIP,google,🍭 Google
     - GEOIP,telegram,💬 Telegram
     - GEOIP,twitter,𝕏 Twitter
