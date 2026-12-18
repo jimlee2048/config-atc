@@ -205,7 +205,7 @@ dns:
     "geosite:cn": *x-dns-china
 
 # proxies
-proxy-groups: 
+proxy-groups:
   ## control groups
   - name: 🔰 节点选择
     type: select
@@ -573,7 +573,7 @@ rule-providers:
   OpenCode:
     <<: *x-rp-text
     behavior: domain
-    url: https://testingcf.jsdelivr.net/gh/jimlee2048/config-atc@main/clash/rules/OpenCode.list 
+    url: https://testingcf.jsdelivr.net/gh/jimlee2048/config-atc@main/clash/rules/OpenCode.list
   GenAiExtra:
     <<: *x-rp-text
     behavior: domain
@@ -582,6 +582,10 @@ rule-providers:
     <<: *x-rp-text
     behavior: domain
     url: https://testingcf.jsdelivr.net/gh/jimlee2048/config-atc@main/clash/rules/CryptoExtra.list
+  CryptoExtraIP:
+    <<: *x-rp-text
+    behavior: ipcidr
+    url: https://testingcf.jsdelivr.net/gh/jimlee2048/config-atc@main/clash/rules/CryptoExtraIP.list
   PolymarketExtra:
     <<: *x-rp-text
     behavior: domain
@@ -676,6 +680,7 @@ sub-rules:
     # https://www.reddit.com/r/techsupport/comments/1tmrpmc/comment/onsgge2/
     - IP-CIDR,194.221.250.50/32,REJECT
     # ip: service
+    - RULE-SET,CryptoExtraIP,💰 Crypto
     - GEOIP,google,🍭 Google
     - GEOIP,telegram,💬 Telegram
     - GEOIP,twitter,𝕏 Twitter
