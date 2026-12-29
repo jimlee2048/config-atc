@@ -315,6 +315,11 @@ proxy-groups:
     proxies: *x-pg-proxies
     default-selected: 🇺🇸 美国选择
 
+  - name: ✨ Meta AI
+    type: select
+    proxies: *x-pg-proxies
+    default-selected: 🇺🇸 美国选择
+
   - name: ✨ OpenCode
     type: select
     proxies: *x-pg-proxies
@@ -645,6 +650,7 @@ sub-rules:
     - GEOSITE,anthropic,✨ Anthropic
     - GEOSITE,google-gemini,✨ Google Gemini
     - GEOSITE,xai,✨ SpaceXAI
+    - GEOSITE,meta-ai,✨ Meta AI
     - RULE-SET,OpenCode,✨ OpenCode
     - GEOSITE,twitter,𝕏 Twitter
     - GEOSITE,nintendo,🎮 Nintendo
